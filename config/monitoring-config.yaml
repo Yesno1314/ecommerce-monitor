@@ -1,0 +1,44 @@
+# 电商竞对监控配置
+monitoring:
+  # 监控目标配置
+  targets:
+    - name: "竞品A"
+      platform: "taobao"
+      url: "https://item.taobao.com/item.htm?id=示例ID"
+      enabled: true
+      priority: "high"
+    - name: "竞品B" 
+      platform: "jd"
+      url: "https://item.jd.com/示例ID.html"
+      enabled: true
+      priority: "high"
+    - name: "竞品C"
+      platform: "taobao"
+      url: "https://item.taobao.com/item.htm?id=示例ID2"
+      enabled: true
+      priority: "medium"
+  
+  # 监控计划
+  schedule:
+    frequency: "daily"
+    time: "09:00"
+    timezone: "Asia/Shanghai"
+    
+  # 飞书集成配置
+  feishu:
+    enabled: true
+    # 飞书群webhook地址
+    webhook_url: "https://open.feishu.cn/open-apis/bot/v2/hook/你的webhook_id"
+    # 接收人/群信息
+    target_group: "电商竞对监控群"
+    
+  # 数据保留策略
+  data_retention:
+    days: 30
+    backup_enabled: true
+    
+  # 告警配置
+  alerts:
+    price_change_threshold: 10  # 价格变化超过10%触发告警
+    sales_change_threshold: 50  # 销量变化超过50%触发告警
+    enabled: true
